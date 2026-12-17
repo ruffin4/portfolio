@@ -64,7 +64,7 @@ export function Navbar() {
           : "py-5 bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
+      <div className="container mx-auto px-6 flex items-center justify-between">
         <a
           href="#"
           onClick={(e) => {
@@ -73,7 +73,7 @@ export function Navbar() {
             setMobileMenuOpen(false);
           }}
         >
-          <Logo size="md" className="text-primary" />
+          <Logo size="md" />
         </a>
 
         {/* Desktop Nav */}

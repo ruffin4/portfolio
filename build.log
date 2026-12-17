@@ -1,0 +1,24 @@
+npm warn Unknown project config "auto-install-peers". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run portfolio@0.1.0 npx
+npm notice run ^"vite^" build
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 2198 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                                                [39m[1m[2m    1.47 kB[22m[1m[22m[2m │ gzip:     0.56 kB[22m
+[2mdist/[22m[32massets/Capture_d’écran_du_2026-05-08_10-18-34_1778227414729-CUBgr0eY.png  [39m[1m[2m   80.28 kB[22m[1m[22m
+[2mdist/[22m[32massets/Capture_d’écran_du_2026-05-08_10-16-33_1778227414729-PpIVkALB.png  [39m[1m[2m  112.69 kB[22m[1m[22m
+[2mdist/[22m[32massets/Capture_d’écran_du_2026-05-08_10-16-41_1778227414729-BS7ALIZF.png  [39m[1m[2m  125.87 kB[22m[1m[22m
+[2mdist/[22m[32massets/Capture_d’écran_du_2026-05-08_10-17-24_1778227414729-BXKdl8im.png  [39m[1m[2m  246.83 kB[22m[1m[22m
+[2mdist/[22m[32massets/Capture_d’écran_du_2026-05-08_10-17-59_1778227414729-5mXn1-IB.png  [39m[1m[2m  304.92 kB[22m[1m[22m
+[2mdist/[22m[32massets/izotra-CA9WGP3m.png                                                [39m[1m[2m  471.73 kB[22m[1m[22m
+[2mdist/[22m[32massets/hero-portrait-nobg-GosL9gbj.png                                    [39m[1m[2m1,716.39 kB[22m[1m[22m
+[2mdist/[22m[35massets/index-BQnhPFzG.css                                                 [39m[1m[2m  117.21 kB[22m[1m[22m[2m │ gzip:    18.55 kB[22m
+[2mdist/[22m[36massets/index-C3iZh95r.js                                                  [39m[1m[33m5,488.45 kB[39m[22m[2m │ gzip: 2,108.84 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 9.02s[39m

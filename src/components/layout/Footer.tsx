@@ -9,7 +9,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border bg-background py-12">
-      <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
 
         <Logo size="md" />
 

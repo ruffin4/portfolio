@@ -3,6 +3,14 @@
 @plugin "tailwindcss-animate";
 @plugin "@tailwindcss/typography";
 
+/* Tailwind v4's `container` no longer sets a max-width, so we restore
+   a centered max-width to keep sections aligned on wide screens. */
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

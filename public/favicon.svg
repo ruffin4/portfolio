@@ -1,3 +1,10 @@
 <svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+  <defs>
+    <linearGradient id="brand" x1="18" y1="12" x2="162" y2="168" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#05B7E0"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="50" fill="url(#brand)"/>
+  <text x="90" y="127" text-anchor="middle" font-family="'Space Grotesk','Inter',Arial,sans-serif" font-size="112" font-weight="700" letter-spacing="-4" fill="#06121A">R</text>
 </svg>

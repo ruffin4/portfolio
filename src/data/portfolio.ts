@@ -1,4 +1,4 @@
-import projectPayroll from '../assets/images/Capture_d’écran_du_2026-05-08_10-16-11_1778227414729.png';
+import projectIzotra from '../assets/images/izotra.png';
 import projectSaas from '../assets/images/Capture_d’écran_du_2026-05-08_10-16-33_1778227414729.png';
 import projectEcommerce from '../assets/images/Capture_d’écran_du_2026-05-08_10-16-41_1778227414729.png';
 import projectFinance from '../assets/images/Capture_d’écran_du_2026-05-08_10-17-24_1778227414729.png';
@@ -29,7 +29,7 @@ export const profileData = {
 
 export const skillCategories = [
   {
-    title: "Backend & Frameworks",
+    title: "Backend & API",
     items: [
       { name: "Node.js", icon: "SiNodedotjs", color: "#68a063" },
       { name: "NestJS", icon: "SiNestjs", color: "#e0234e" },
@@ -38,7 +38,7 @@ export const skillCategories = [
     ]
   },
   {
-    title: "Frontend & Intégration",
+    title: "Frontend & UI",
     items: [
       { name: "React.js", icon: "SiReact", color: "#61dafb" },
       { name: "TypeScript", icon: "SiTypescript", color: "#3178c6" },
@@ -47,30 +47,33 @@ export const skillCategories = [
     ]
   },
   {
-    title: "Intégration & Outils",
+    title: "DevOps & Déploiement",
     items: [
       { name: "Docker", icon: "SiDocker", color: "#2496ed" },
       { name: "Nginx", icon: "SiNginx", color: "#009639" },
       { name: "GitHub Actions", icon: "SiGithubactions", color: "#2088ff" },
-      { name: "Postman", icon: "SiPostman", color: "#ff6c37" },
+      { name: "Linux", icon: "SiLinux", color: "#fcc624" },
     ]
   },
   {
-    title: "Bases de données & Infra",
+    title: "Données & Outils",
     items: [
       { name: "PostgreSQL", icon: "SiPostgresql", color: "#336791" },
       { name: "MySQL", icon: "SiMysql", color: "#4479a1" },
       { name: "MongoDB", icon: "SiMongodb", color: "#008000" },
+      { name: "Prisma", icon: "SiPrisma", color: "#2d3748" },
       { name: "Git / GitHub / Gitlab", icon: "SiGit", color: "#f05032" },
     ]
   }
 ];
 
-export const skillTags = [
-  "NODE.JS", "NESTJS", "EXPRESS", "REACT", "NEXT.JS", "TYPESCRIPT",
-  "JAVASCRIPT", "TAILWIND", "POSTGRESQL", "MYSQL", "REDIS", "DOCKER",
-  "NGINX", "GIT", "GITHUB", "REST API", "JWT", "PRISMA",
-  "GITHUB ACTIONS", "LINUX", "HTML", "CSS", "FIGMA"
+export const additionalSkills = [
+  "Redis",
+  "JWT",
+  "REST API",
+  "Postman",
+  "Figma",
+  "HTML / CSS",
 ];
 
 export const skills = {
@@ -111,15 +114,15 @@ export const skills = {
 
 export const projects = [
   {
-    title: "Payroll Management System",
-    description: "Système de gestion de paie entreprise avec calculs de taxes automatisés, rapports détaillés et portails employés sécurisés. Architecture multi-tenant complète.",
-    image: projectPayroll,
-    tech: ["NestJS", "PostgreSQL", "React", "Docker"],
+    title: "iZOTRA",
+    description: "Plateforme de gestion de la mobilité urbaine à Madagascar : enregistrement des véhicules, stationnements, paiements digitaux et contrôle des infractions, avec une application mobile dédiée aux agents de terrain.",
+    image: projectIzotra,
+    tech: ["React", "Vite", "Leaflet", "API REST", "Android"],
     status: "PROJET PHARE",
     statusColor: "green",
-    category: "WEB APP",
+    category: "PLATEFORME WEB",
     github: "#",
-    live: "#",
+    live: "https://izotra.tsirylab.com/",
     featured: true,
   },
   {
@@ -217,65 +220,3 @@ export const services = [
   }
 ];
 
-export const blogPosts = [
-  {
-    title: "Architecture Next.js App Router : Construire pour l'échelle",
-    category: "Architecture",
-    readTime: "8 min",
-    date: "12 Oct 2023"
-  },
-  {
-    title: "NestJS Best Practices : Injection de dépendances & Modules",
-    category: "Backend",
-    readTime: "6 min",
-    date: "28 Sep 2023"
-  },
-  {
-    title: "Déploiements Docker Zéro-Downtime avec Nginx",
-    category: "DevOps",
-    readTime: "10 min",
-    date: "15 Sep 2023"
-  },
-  {
-    title: "Optimisation des requêtes PostgreSQL",
-    category: "Database",
-    readTime: "7 min",
-    date: "30 Août 2023"
-  },
-  {
-    title: "Workflows CI/CD résilients avec GitHub Actions",
-    category: "DevOps",
-    readTime: "5 min",
-    date: "14 Août 2023"
-  },
-  {
-    title: "Clean Architecture en TypeScript : Guide pratique",
-    category: "Engineering",
-    readTime: "12 min",
-    date: "22 Jul 2023"
-  },
-  {
-    title: "Sécuriser les APIs Node.js : Au-delà des JWTs",
-    category: "Sécurité",
-    readTime: "6 min",
-    date: "05 Jul 2023"
-  }
-];
-
-export const testimonials = [
-  {
-    name: "Alex Thompson",
-    company: "TechNova Solutions",
-    text: "Ruffin a complètement transformé notre infrastructure. Notre temps de déploiement est passé de plusieurs heures à quelques minutes, et les performances de l'application ont augmenté de 40%. Un vrai professionnel."
-  },
-  {
-    name: "Sarah Chen",
-    company: "FinEdge Startups",
-    text: "Travailler avec Ruffin sur notre plateforme SaaS a été incroyable. Sa maîtrise du frontend React et du backend Node signifiait qu'un seul développeur suffisait pour construire le MVP."
-  },
-  {
-    name: "Michael Roberts",
-    company: "Global E-commerce",
-    text: "Les pipelines Docker et CI/CD que Ruffin a mis en place tournent sans aucun problème depuis des mois. Son code est propre, documenté et hautement scalable."
-  }
-];

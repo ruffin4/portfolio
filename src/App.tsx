@@ -20,8 +20,6 @@ import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
 import { Services } from "@/components/sections/Services";
 import { DevOps } from "@/components/sections/DevOps";
-import { Blog } from "@/components/sections/Blog";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
 
 const queryClient = new QueryClient();
@@ -39,8 +37,6 @@ function Portfolio() {
         <Projects />
         <Services />
         <DevOps />
-        <Blog />
-        <Testimonials />
         <Contact />
       </main>
       <Footer />

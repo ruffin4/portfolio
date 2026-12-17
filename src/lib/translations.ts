@@ -33,14 +33,21 @@ export const translations = {
       ],
     },
     skills: {
-      tag: '02 · Technologies & outils maîtrisés',
+      tag: '02 · Technologies & outils',
       title: 'Compétences',
       categories: [
-        'Backend & Frameworks',
-        'Frontend & Intégration',
-        'Intégration & Outils',
-        'Bases de données & Infra',
+        'Backend & API',
+        'Frontend & UI',
+        'DevOps & Déploiement',
+        'Données & Outils',
       ],
+      focus: [
+        'APIs REST, architecture modulaire et logique métier',
+        'Interfaces réactives, typées et responsives',
+        'Conteneurisation, CI/CD et mise en production',
+        'Modélisation, requêtes et gestion de versions',
+      ],
+      also: 'Également à l’aise avec',
     },
     projects: {
       tag: "04 · Ce que j'ai construit",
@@ -48,7 +55,7 @@ export const translations = {
       screenshot: "Capture d'écran du projet",
       preview: 'Aperçu du projet',
       items: [
-        { title: 'Payroll Management System', description: "Système de gestion de paie entreprise avec calculs de taxes automatisés, rapports détaillés et portails employés sécurisés. Architecture multi-tenant complète.", status: 'PROJET PHARE', category: 'WEB APP' },
+        { title: 'iZOTRA', description: 'Plateforme de gestion de la mobilité urbaine à Madagascar : enregistrement des véhicules, stationnements, paiements digitaux et contrôle des infractions, avec une application mobile dédiée aux agents de terrain.', status: 'PROJET PHARE', category: 'PLATEFORME WEB' },
         { title: 'SaaS Dashboard Platform', description: 'Dashboard analytique multi-tenant avec traitement de données en temps réel et widgets personnalisables.', status: 'TERMINÉ', category: 'WEB APP' },
         { title: 'E-commerce Application', description: 'Boutique e-commerce headless haute conversion avec paiement sécurisé et gestion des stocks.', status: 'TERMINÉ', category: 'E-COMMERCE' },
         { title: 'Finance Management App', description: 'Application de gestion de finances personnelles avec visualisations interactives et catégorisation automatique.', status: 'TERMINÉ', category: 'WEB APP' },
@@ -74,15 +81,6 @@ export const translations = {
         { title: 'Containerisation', desc: 'Docker & Docker Compose pour des environnements isolés et cohérents.' },
         { title: 'Automatisation CI/CD', desc: 'GitHub Actions pour les tests, la compilation et le déploiement.' },
         { title: 'Infrastructure', desc: 'Provisionnement Linux VPS, reverse proxy Nginx et configuration SSL.' },
-      ],
-    },
-    blog: { title: 'Engineering Insights' },
-    testimonials: {
-      title: 'Avis Clients',
-      items: [
-        { name: 'Alex Thompson', company: 'TechNova Solutions', text: "Ruffin a complètement transformé notre infrastructure. Notre temps de déploiement est passé de plusieurs heures à quelques minutes, et les performances de l'application ont augmenté de 40%." },
-        { name: 'Sarah Chen', company: 'FinEdge Startups', text: "Travailler avec Ruffin sur notre plateforme SaaS a été incroyable. Sa maîtrise du frontend React et du backend Node signifiait qu'un seul développeur suffisait pour construire le MVP." },
-        { name: 'Michael Roberts', company: 'Global E-commerce', text: 'Les pipelines Docker et CI/CD que Ruffin a mis en place tournent sans aucun problème depuis des mois. Son code est propre, documenté et hautement scalable.' },
       ],
     },
     contact: {
@@ -144,11 +142,18 @@ export const translations = {
       tag: '02 · Technologies & tools',
       title: 'Skills',
       categories: [
-        'Backend & Frameworks',
-        'Frontend & Integration',
-        'Integration & Tools',
-        'Databases & Infrastructure',
+        'Backend & API',
+        'Frontend & UI',
+        'DevOps & Deployment',
+        'Data & Tools',
       ],
+      focus: [
+        'REST APIs, modular architecture and business logic',
+        'Reactive, typed and responsive interfaces',
+        'Containerization, CI/CD and production deployment',
+        'Data modeling, queries and version control',
+      ],
+      also: 'Also comfortable with',
     },
     projects: {
       tag: "04 · What I've built",
@@ -156,7 +161,7 @@ export const translations = {
       screenshot: 'Project screenshot',
       preview: 'Project preview',
       items: [
-        { title: 'Payroll Management System', description: 'Enterprise payroll system with automated tax calculations, detailed reports, and secure employee portals. Full multi-tenant architecture.', status: 'FEATURED', category: 'WEB APP' },
+        { title: 'iZOTRA', description: 'Urban mobility management platform in Madagascar: vehicle registration, parking, digital payments and violation control, with a mobile app for field agents.', status: 'FEATURED', category: 'WEB PLATFORM' },
         { title: 'SaaS Dashboard Platform', description: 'Multi-tenant analytics dashboard with real-time data processing and customizable widgets.', status: 'COMPLETED', category: 'WEB APP' },
         { title: 'E-commerce Application', description: 'High-conversion headless e-commerce store with secure payment and inventory management.', status: 'COMPLETED', category: 'E-COMMERCE' },
         { title: 'Finance Management App', description: 'Personal finance management application with interactive visualizations and automatic categorization.', status: 'COMPLETED', category: 'WEB APP' },
@@ -182,15 +187,6 @@ export const translations = {
         { title: 'Containerization', desc: 'Docker & Docker Compose for isolated, consistent environments.' },
         { title: 'CI/CD Automation', desc: 'GitHub Actions for testing, building, and deploying.' },
         { title: 'Infrastructure', desc: 'Linux VPS provisioning, Nginx reverse proxy, and SSL configuration.' },
-      ],
-    },
-    blog: { title: 'Engineering Insights' },
-    testimonials: {
-      title: 'Client Feedback',
-      items: [
-        { name: 'Alex Thompson', company: 'TechNova Solutions', text: 'Ruffin completely transformed our infrastructure. Our deployment time went from hours to minutes, and application performance increased by 40%. A true professional.' },
-        { name: 'Sarah Chen', company: 'FinEdge Startups', text: "Working with Ruffin on our SaaS platform was amazing. His mastery of both React frontend and Node backend meant one developer was enough to build the MVP." },
-        { name: 'Michael Roberts', company: 'Global E-commerce', text: "The Docker and CI/CD pipelines Ruffin set up have been running flawlessly for months. His code is clean, documented, and highly scalable." },
       ],
     },
     contact: {

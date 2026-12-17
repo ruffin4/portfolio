@@ -3,96 +3,46 @@ interface LogoProps {
   className?: string;
 }
 
-export function Logo({ size = 'md', className = '' }: LogoProps) {
-  const configs = {
-    sm: { w: 110, h: 30, box: 24, gap: 8, fs: 15 },
-    md: { w: 140, h: 38, box: 32, gap: 10, fs: 20 },
-    lg: { w: 190, h: 52, box: 44, gap: 12, fs: 27 },
-  };
+const configs = {
+  sm: { box: 24, gap: 8, fs: 15 },
+  md: { box: 32, gap: 10, fs: 20 },
+  lg: { box: 44, gap: 12, fs: 27 },
+} as const;
 
+export function Logo({ size = 'md', className = '' }: LogoProps) {
   const c = configs[size];
-  const cy = c.h / 2;
-  const wordX = c.box + c.gap;
 
   return (
-    <svg
-      width={c.w}
-      height={c.h}
-      viewBox={`0 0 ${c.w} ${c.h}`}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-label="Ruffin logo"
+    <span
+      className={`inline-flex select-none items-center ${className}`}
+      style={{ gap: c.gap }}
     >
-      <defs>
-        <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="currentColor" />
-          <stop offset="100%" stopColor="currentColor" />
-        </linearGradient>
-      </defs>
-
-      {/* Hexagon icon mark */}
-      <g>
-        <polygon
-          points={`
-            ${c.box * 0.5},1
-            ${c.box - 1},${c.box * 0.25}
-            ${c.box - 1},${c.box * 0.75}
-            ${c.box * 0.5},${c.box - 1}
-            1,${c.box * 0.75}
-            1,${c.box * 0.25}
-          `}
-          fill="url(#lg1)"
-          opacity="0.12"
-          transform={`translate(0, ${cy - c.box / 2})`}
-        />
-        <polygon
-          points={`
-            ${c.box * 0.5},1
-            ${c.box - 1},${c.box * 0.25}
-            ${c.box - 1},${c.box * 0.75}
-            ${c.box * 0.5},${c.box - 1}
-            1,${c.box * 0.75}
-            1,${c.box * 0.25}
-          `}
-          stroke="url(#lg1)"
-          strokeWidth="1.5"
-          fill="none"
-          transform={`translate(0, ${cy - c.box / 2})`}
-        />
-        <text
-          x={c.box / 2}
-          y={cy + c.box * 0.18}
-          textAnchor="middle"
-          fontFamily="system-ui, -apple-system, sans-serif"
-          fontWeight="800"
-          fontSize={c.box * 0.54}
-          fill="url(#lg1)"
+      {/* Monogram tile */}
+      <span
+        aria-hidden="true"
+        className="relative grid shrink-0 place-items-center bg-gradient-to-br from-primary to-cyan-300"
+        style={{
+          width: c.box,
+          height: c.box,
+          borderRadius: c.box * 0.28,
+          boxShadow: '0 3px 12px -5px hsl(var(--primary) / 0.65)',
+        }}
+      >
+        <span
+          className="font-display font-bold leading-none text-[#06121a]"
+          style={{ fontSize: c.box * 0.58, marginTop: '-0.04em' }}
         >
           R
-        </text>
-      </g>
+        </span>
+      </span>
 
-      {/* Wordmark: "uffin" after the icon, visually reads "Ruffin" */}
-      <text
-        x={wordX}
-        y={cy + c.fs * 0.35}
-        fontFamily="system-ui, -apple-system, sans-serif"
-        fontWeight="700"
-        fontSize={c.fs}
-        letterSpacing="-0.3"
-        fill="url(#lg1)"
+      {/* Wordmark */}
+      <span
+        className="font-display font-bold leading-none tracking-[-0.02em] text-foreground"
+        style={{ fontSize: c.fs }}
       >
-        uffin
-      </text>
-
-      {/* Cyan dot accent after "uffin" */}
-      <circle
-        cx={wordX + c.fs * 2.88}
-        cy={cy + c.fs * 0.35 - c.fs * 0.08}
-        r={c.fs * 0.14}
-        fill="currentColor"
-      />
-    </svg>
+        Ruffin<span className="text-primary">.</span>
+      </span>
+    </span>
   );
 }

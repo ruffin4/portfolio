@@ -1,59 +1,70 @@
 import { motion } from 'framer-motion';
-import { skillCategories, skillTags } from '@/data/portfolio';
+import { skillCategories, additionalSkills } from '@/data/portfolio';
 import * as Icons from 'react-icons/si';
 import { useLang } from '@/lib/i18n';
 
-const SkillCard = ({ name, icon, color }: { name: string; icon: string; color: string }) => {
+/**
+ * Some brand colors are either pure white (Express, Next.js) or very dark
+ * (Prisma). On a light/dark surface they become invisible, so we fall back
+ * to the foreground color for those.
+ */
+const isLowContrast = (hex: string) => {
+  const raw = hex.replace('#', '');
+  if (raw.length !== 6) return false;
+  const r = parseInt(raw.slice(0, 2), 16) / 255;
+  const g = parseInt(raw.slice(2, 4), 16) / 255;
+  const b = parseInt(raw.slice(4, 6), 16) / 255;
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luminance > 0.86 || luminance < 0.18;
+};
+
+const SkillChip = ({ name, icon, color }: { name: string; icon: string; color: string }) => {
   // @ts-ignore
   const Icon = Icons[icon] || Icons.SiReact;
+  const lowContrast = isLowContrast(color);
+
   return (
-    <motion.div
-      whileHover={{ scale: 1.04, x: 5 }}
-      transition={{ type: 'spring' as const, stiffness: 400, damping: 20 }}
-      className="flex items-center gap-3 rounded-lg border border-white/8 bg-white/3 px-4 py-3 hover:border-primary/40 hover:bg-primary/5 transition-colors duration-200 cursor-default"
-    >
-      <motion.div
-        whileHover={{ rotate: 12, scale: 1.2 }}
-        transition={{ type: 'spring' as const, stiffness: 300 }}
-        className="shrink-0 w-8 h-8 flex items-center justify-center"
-      >
-        <Icon style={{ color, fontSize: 24 }} />
-      </motion.div>
-      <span className="text-sm font-medium text-foreground">{name}</span>
-    </motion.div>
+    <div className="inline-flex items-center gap-2 rounded-md border border-border bg-secondary/60 px-3 py-1.5 transition-colors duration-200 hover:border-primary/40 hover:bg-secondary">
+      <Icon
+        aria-hidden
+        className={lowContrast ? 'text-foreground/80' : undefined}
+        style={lowContrast ? undefined : { color }}
+        size={16}
+      />
+      <span className="text-[13px] font-medium text-foreground">{name}</span>
+    </div>
   );
 };
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.07 } },
-};
-
-const itemAnim = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+const rowAnim = {
+  hidden: { opacity: 0, y: 14 },
+  show: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, delay: i * 0.07 },
+  }),
 };
 
 export function Skills() {
   const { t } = useLang();
 
-  const categoriesWithTranslatedTitles = skillCategories.map((cat, i) => ({
+  const categories = skillCategories.map((cat, i) => ({
     ...cat,
     title: t.skills.categories[i] ?? cat.title,
+    focus: t.skills.focus[i] ?? '',
   }));
 
-  const left = categoriesWithTranslatedTitles.slice(0, 2);
-  const right = categoriesWithTranslatedTitles.slice(2, 4);
+  const alsoTags = additionalSkills;
 
   return (
-    <section id="skills" className="py-24 md:py-32 relative bg-white/[0.015]">
+    <section id="skills" className="py-24 md:py-32 relative">
       <div className="container mx-auto px-6 max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
-          className="mb-14"
+          className="mb-12"
         >
           <p className="text-xs font-semibold tracking-widest text-primary uppercase mb-4">
             {t.skills.tag}
@@ -68,81 +79,53 @@ export function Skills() {
           />
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="space-y-10">
-            {left.map((cat, ci) => (
-              <motion.div
-                key={cat.title}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: '-50px' }}
-                variants={container}
-                transition={{ delay: ci * 0.1 }}
-                className="space-y-4"
-              >
-                <motion.h3
-                  variants={itemAnim}
-                  className="text-lg font-semibold text-foreground"
-                >
-                  {cat.title}
-                </motion.h3>
-                <div className="grid grid-cols-2 gap-3">
-                  {cat.items.map(skill => (
-                    <motion.div key={skill.name} variants={itemAnim}>
-                      <SkillCard {...skill} />
-                    </motion.div>
-                  ))}
+        <div className="overflow-hidden rounded-2xl border border-border bg-card/60">
+          {categories.map((cat, i) => (
+            <motion.div
+              key={cat.title}
+              custom={i}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: '-50px' }}
+              variants={rowAnim}
+              className="grid grid-cols-1 gap-4 border-b border-border px-5 py-6 transition-colors duration-200 last:border-b-0 hover:bg-secondary/20 md:grid-cols-[minmax(0,17rem)_1fr] md:items-center md:gap-8 md:px-8 md:py-7"
+            >
+              <div className="flex items-start gap-4">
+                <span className="mt-[3px] select-none font-mono text-[11px] font-medium tracking-widest text-primary/80">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div className="space-y-1">
+                  <h3 className="text-base font-semibold text-foreground">{cat.title}</h3>
+                  <p className="text-[13px] leading-relaxed text-muted-foreground">{cat.focus}</p>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              </div>
 
-          <div className="space-y-10">
-            {right.map((cat, ci) => (
-              <motion.div
-                key={cat.title}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: '-50px' }}
-                variants={container}
-                transition={{ delay: 0.15 + ci * 0.1 }}
-                className="space-y-4"
-              >
-                <motion.h3
-                  variants={itemAnim}
-                  className="text-lg font-semibold text-foreground"
-                >
-                  {cat.title}
-                </motion.h3>
-                <div className="grid grid-cols-2 gap-3">
-                  {cat.items.map(skill => (
-                    <motion.div key={skill.name} variants={itemAnim}>
-                      <SkillCard {...skill} />
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+              <div className="flex flex-wrap gap-2 md:justify-end">
+                {cat.items.map((skill) => (
+                  <SkillChip key={skill.name} {...skill} />
+                ))}
+              </div>
+            </motion.div>
+          ))}
         </div>
 
-        {/* Tags with stagger */}
         <motion.div
-          initial="hidden"
-          whileInView="show"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04, delayChildren: 0.2 } } }}
-          className="mt-16 flex flex-wrap gap-2"
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2"
         >
-          {skillTags.map(tag => (
-            <motion.span
+          <span className="mr-1 text-[11px] font-semibold tracking-widest text-muted-foreground uppercase">
+            {t.skills.also}
+          </span>
+          {alsoTags.map((tag) => (
+            <span
               key={tag}
-              variants={{ hidden: { opacity: 0, scale: 0.8 }, show: { opacity: 1, scale: 1 } }}
-              whileHover={{ scale: 1.08, borderColor: '#05D3F8' }}
-              className="px-3 py-1 rounded-full text-xs font-medium border border-white/10 bg-white/3 text-muted-foreground tracking-wide cursor-default transition-colors"
+              className="rounded border border-border/70 bg-secondary/40 px-2.5 py-1 text-xs font-medium text-muted-foreground"
             >
               {tag}
-            </motion.span>
+            </span>
           ))}
         </motion.div>
       </div>

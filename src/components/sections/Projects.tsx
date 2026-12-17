@@ -82,20 +82,30 @@ export function Projects() {
                   ))}
                 </motion.div>
                 <div className="flex gap-3 text-muted-foreground">
-                  <motion.a
-                    href={featured.github}
-                    whileHover={{ scale: 1.2, color: '#05D3F8' }}
-                    className="hover:text-primary transition-colors"
-                  >
-                    <Github size={18} />
-                  </motion.a>
-                  <motion.a
-                    href={featured.live}
-                    whileHover={{ scale: 1.2, color: '#05D3F8' }}
-                    className="hover:text-primary transition-colors"
-                  >
-                    <ExternalLink size={18} />
-                  </motion.a>
+                  {featured.github && featured.github !== '#' && (
+                    <motion.a
+                      href={featured.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Code source"
+                      whileHover={{ scale: 1.2, color: '#05D3F8' }}
+                      className="hover:text-primary transition-colors"
+                    >
+                      <Github size={18} />
+                    </motion.a>
+                  )}
+                  {featured.live && featured.live !== '#' && (
+                    <motion.a
+                      href={featured.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Voir le projet en ligne"
+                      whileHover={{ scale: 1.2, color: '#05D3F8' }}
+                      className="hover:text-primary transition-colors"
+                    >
+                      <ExternalLink size={18} />
+                    </motion.a>
+                  )}
                 </div>
               </div>
             </div>
